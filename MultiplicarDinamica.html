@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Tablas dinámicas</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+        }
+
+        input, button {
+            padding: 10px;
+            margin: 10px;
+        }
+
+        #resultado {
+            margin-top: 20px;
+            white-space: pre-line;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Tablas de multiplicar dinámicas</h2>
+
+<input type="number" id="numero" placeholder="Escribe un número">
+
+<button onclick="generar()">Generar tablas</button>
+
+<div id="resultado"></div>
+
+<script>
+function generar() {
+
+    // valor
+    let num = document.getElementById("numero").value;
+
+    // validar que sea positivo
+    if (num <= 0) {
+        alert("Escribe un número positivo");
+        return;
+    }
+
+    let texto = "";
+
+    // Ciclo de tablas
+    for (let i = 1; i <= num; i++) {
+
+        texto += "Tabla del " + i + "\n";
+
+        // Ciclo de multiplicaciones
+        for (let j = 1; j <= 10; j++) {
+            texto += i + " x " + j + " = " + (i * j) + "\n";
+        }
+
+        texto += "\n";
+    }
+
+    // Resultado
+    document.getElementById("resultado").innerText = texto;
+}
+</script>
+
+</body>
+</html>
